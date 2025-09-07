@@ -1,0 +1,43 @@
+#+title: JustFocus Emacs Integration
+
+
+* Intro
+
+Control JustFocus pomodoro timer directly from Emacs.
+
+* Requirements
+
+- macOS (uses AppleScript)
+- JustFocus app installed
+
+* Install
+
+** Doom
+
+package.el
+
+#+begin_src emacs-lisp
+
+(package! justfocus :recipe (:host github
+                             :repo "nailuoGG/justfocus.el"
+                             ))
+#+end_src
+
+config.el
+
+#+begin_src emacs-lisp
+(use-package! justfocus
+  :after org
+  :bind (("C-c j p" . justfocus-pomodoro)
+         ("C-c j s" . justfocus-short-break)
+         ("C-c j l" . justfocus-long-break)
+         ("C-c j q" . justfocus-stop))
+  )
+#+end_src
+
+* Usage
+
+- ~M-x justfocus-pomodoro~ - Start 25min work session
+- ~M-x justfocus-short-break~ - Start 5min break
+- ~M-x justfocus-long-break~ - Start 15min break
+- ~M-x justfocus-stop~ - Stop current timer
